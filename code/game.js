@@ -11,6 +11,7 @@ function Tile(position, color, occupied) {
  */
 var playerColor = "black";
 var CPUColor = "white";
+var currentTurn = (playerColor === "black") ? "player" : "cpu";
 var rows = [];
 var tilesToFlip = [];
 const board = document.getElementById("board");
@@ -55,6 +56,14 @@ function init() {
     }
 }
 
+function gameMaster(newTurn){
+    currentTurn = newTurn;
+
+    if(currentTurn === "cpu"){
+        //CPU logic function
+    }
+}
+
 function canISet(row, col, color) {
     const tileSelected = rows[row][col];
     const opponentColor = color === "black" ? "white" : "black";
@@ -69,13 +78,11 @@ function canISet(row, col, color) {
     for (let i = 0; i < 8; i++) {
         // Comprueba si hay mismo color en horizontal
         if (hasHorizontalOpponent && i !== col && rows[row][i].color === color) {
-            paintTiles(row, col, color);
             return true;
         }
 
         // Comprueba si hay mismo color en vertical
         if (hasVerticalOpponent && i !== row && rows[i][col].color === color) {
-            paintTiles(row, col, color);
             return true;
         }
     }
@@ -125,6 +132,20 @@ function flipTile(row, col, color) {
     }
 }
 
+function getValidMoves(){
+    const validMoves = [];
+
+    for(let row=0; row < rows.length; row++){
+        for(let col=0; col<rows[row].length; col++){
+            if(canISet(row, col, CPUColor)){
+                validMoves.push([row, col]);
+            }
+        }
+    }
+
+    return validMoves;
+}
+
 function set(event) {
     const cell = event.currentTarget;
     const [row, col] = cell.id.split("-").map(Number);
@@ -139,6 +160,7 @@ function set(event) {
         cell.classList.remove("none");
         cell.classList.add(playerColor);
         cell.textContent = playerColor;
+        paintTiles(row, col, playerColor);
     } else {
         alert(tileSelected.color);
     }
