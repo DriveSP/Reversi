@@ -99,58 +99,30 @@ function paintTiles(row, col, color) {
     console.log(endDown);
 
     if (endRight != -1) {
-        console.log("Bucle");
-        for (let i = col; i <= endRight; i++) {
-            if (rows[row][i].color === opponentColor) {
-                const currentCell = document.getElementById(`${row}-${i}`);
-                console.log("If color");
-                currentCell.classList.remove(opponentColor);
-                currentCell.classList.add(color);
-                currentCell.textContent = color;
-                rows[row][i].color = color;
-            }
-        }
+        for (let i = col; i <= endRight; i++) { flipTile(row, i, color) };
     }
     if (endLeft != -1) {
-        console.log("Bucle");
-        for (let i = col; i >= endLeft; i--) {
-            if (rows[row][i].color === opponentColor) {
-                const currentCell = document.getElementById(`${row}-${i}`);
-                console.log("If color");
-                currentCell.classList.remove(opponentColor);
-                currentCell.classList.add(color);
-                currentCell.textContent = color;
-                rows[row][i].color = color;
-            }
-        }
+        for (let i = col; i >= endLeft; i--) { flipTile(row, i, color) };
     }
     if (endUp != -1) {
-        console.log("Bucle");
-        for (let i = row; i <= endUp; i++) {
-            if (rows[i][col].color === opponentColor) {
-                const currentCell = document.getElementById(`${i}-${col}`);
-                console.log("If color");
-                currentCell.classList.remove(opponentColor);
-                currentCell.classList.add(color);
-                currentCell.textContent = color;
-                rows[i][col].color = color;
-            }
-        }
+        for (let i = row; i <= endUp; i++) { flipTile(i, col, color) };
     }
     if (endDown != -1) {
-        console.log("Bucle");
-        for (let i = row; i >= endDown; i--) {
-            if (rows[i][col].color === opponentColor) {
-                const currentCell = document.getElementById(`${i}-${col}`);
-                console.log("If color");
-                currentCell.classList.remove(opponentColor);
-                currentCell.classList.add(color);
-                currentCell.textContent = color;
-                rows[i][col].color = color;
-            }
-        }
+        for (let i = row; i >= endDown; i--) { flipTile(i, col, color) };
     }
 
+}
+
+function flipTile(row, col, color) {
+    const opponentColor = color === "black" ? "white" : "black";
+
+    if (rows[row][col].color === opponentColor) {
+        const currentCell = document.getElementById(`${row}-${col}`);
+        currentCell.classList.remove(opponentColor);
+        currentCell.classList.add(color);
+        currentCell.textContent = color;
+        rows[row][col].color = color;
+    }
 }
 
 function set(event) {
