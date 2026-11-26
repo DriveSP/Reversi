@@ -89,9 +89,9 @@ function paintTiles(row, col, color) {
 
 
     const endRight = rows[row].findIndex((tile, index) => index > col && tile.color === color);
-    const endLeft = rows[row].findIndex((tile, index) => index < col && tile.color === color);
+    const endLeft = rows[row].findLastIndex((tile, index) => index < col && tile.color === color);
     const endUp = columns.findIndex((tile, index) => index > row && tile.color === color);
-    const endDown = columns.findIndex((tile, index) => index < row && tile.color === color);
+    const endDown = columns.findLastIndex((tile, index) => index < row && tile.color === color);
 
     console.log(endRight);
     console.log(endLeft);
@@ -111,7 +111,7 @@ function paintTiles(row, col, color) {
             }
         }
     }
-    else if (endLeft != -1) {
+    if (endLeft != -1) {
         console.log("Bucle");
         for (let i = col; i >= endLeft; i--) {
             if (rows[row][i].color === opponentColor) {
@@ -124,7 +124,7 @@ function paintTiles(row, col, color) {
             }
         }
     }
-    else if (endUp != -1) {
+    if (endUp != -1) {
         console.log("Bucle");
         for (let i = row; i <= endUp; i++) {
             if (rows[i][col].color === opponentColor) {
@@ -137,7 +137,7 @@ function paintTiles(row, col, color) {
             }
         }
     }
-    else if (endDown != -1) {
+    if (endDown != -1) {
         console.log("Bucle");
         for (let i = row; i >= endDown; i--) {
             if (rows[i][col].color === opponentColor) {
