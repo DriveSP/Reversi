@@ -83,7 +83,7 @@ function canISet(row, col, color) {
     return false;
 }
 
-function paintTiles(row, col, color){
+function paintTiles(row, col, color) {
     const opponentColor = color === "black" ? "white" : "black";
     const columns = rows.map(r => r[col]);
 
@@ -98,8 +98,57 @@ function paintTiles(row, col, color){
     console.log(endUp);
     console.log(endDown);
 
-    for (let i = row; i < endRight; i++) {
-
+    if (endRight != -1) {
+        console.log("Bucle");
+        for (let i = col; i <= endRight; i++) {
+            if (rows[row][i].color === opponentColor) {
+                const currentCell = document.getElementById(`${row}-${i}`);
+                console.log("If color");
+                currentCell.classList.remove(opponentColor);
+                currentCell.classList.add(color);
+                currentCell.textContent = color;
+                rows[row][i].color = color;
+            }
+        }
+    }
+    else if (endLeft != -1) {
+        console.log("Bucle");
+        for (let i = col; i >= endLeft; i--) {
+            if (rows[row][i].color === opponentColor) {
+                const currentCell = document.getElementById(`${row}-${i}`);
+                console.log("If color");
+                currentCell.classList.remove(opponentColor);
+                currentCell.classList.add(color);
+                currentCell.textContent = color;
+                rows[row][i].color = color;
+            }
+        }
+    }
+    else if (endUp != -1) {
+        console.log("Bucle");
+        for (let i = row; i <= endUp; i++) {
+            if (rows[i][col].color === opponentColor) {
+                const currentCell = document.getElementById(`${i}-${col}`);
+                console.log("If color");
+                currentCell.classList.remove(opponentColor);
+                currentCell.classList.add(color);
+                currentCell.textContent = color;
+                rows[i][col].color = color;
+            }
+        }
+    }
+    else if (endDown != -1) {
+        console.log("Bucle");
+        for (let i = row; i >= endDown; i--) {
+            if (rows[i][col].color === opponentColor) {
+                const currentCell = document.getElementById(`${i}-${col}`);
+                console.log("If color");
+                currentCell.classList.remove(opponentColor);
+                currentCell.classList.add(color);
+                currentCell.textContent = color;
+                rows[i][col].color = color;
+            }
+        }
     }
 
 }
