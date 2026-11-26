@@ -60,7 +60,7 @@ function canISet(row, col, color) {
     const opponentColor = color === "black" ? "white" : "black";
 
     const hasHorizontalOpponent = rows[row][col + 1]?.color === opponentColor || rows[row][col - 1]?.color === opponentColor;
-    const hasVerticalOpponent = rows[row + 1][col]?.color === opponentColor || rows[row - 1][col]?.color === opponentColor;
+    const hasVerticalOpponent = rows[row + 1]?.[col].color === opponentColor || rows[row - 1]?.[col].color === opponentColor;
 
     if (tileSelected.occupied) {
         return false;
