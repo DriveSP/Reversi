@@ -60,8 +60,29 @@ function gameMaster(newTurn){
     currentTurn = newTurn;
 
     if(currentTurn === "cpu"){
-        //CPU logic function
+        cpuTurn();
     }
+}
+
+function cpuTurn() {
+    const validMoves = getValidMoves();
+
+    if (validMoves.length === 0) return;
+
+
+    const randomIndex = Math.floor(Math.random() * validMoves.length);
+    const [row, col] = validMoves[randomIndex];
+
+    const cell = document.getElementById(`${row}-${col}`);
+    rows[row][col].color = CPUColor;
+    rows[row][col].occupied = true;
+
+    cell.classList.remove("none");
+    cell.classList.add(CPUColor);
+    cell.textContent = CPUColor;
+
+    paintTiles(row, col, CPUColor);
+    gameMaster("player");
 }
 
 function canISet(row, col, color) {
@@ -91,7 +112,6 @@ function canISet(row, col, color) {
 }
 
 function paintTiles(row, col, color) {
-    const opponentColor = color === "black" ? "white" : "black";
     const columns = rows.map(r => r[col]);
 
 
@@ -161,6 +181,7 @@ function set(event) {
         cell.classList.add(playerColor);
         cell.textContent = playerColor;
         paintTiles(row, col, playerColor);
+        gameMaster("cpu");
     } else {
         alert(tileSelected.color);
     }
