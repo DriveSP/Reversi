@@ -56,10 +56,15 @@ function init() {
     }
 }
 
-function gameMaster(newTurn){
+function gameMaster(newTurn) {
     currentTurn = newTurn;
 
-    if(currentTurn === "cpu"){
+    if(getValidMoves() === 0){
+        alert("Partida finalizada");
+        init();
+    }
+
+    if (currentTurn === "cpu") {
         cpuTurn();
     }
 }
@@ -85,59 +90,57 @@ function cpuTurn() {
     gameMaster("player");
 }
 
-function canISet(row, col, color) {
-    const tileSelected = rows[row][col];
+function getTilesToFlip(row, col, color) {
     const opponentColor = color === "black" ? "white" : "black";
 
-    const hasHorizontalOpponent = rows[row][col + 1]?.color === opponentColor || rows[row][col - 1]?.color === opponentColor;
-    const hasVerticalOpponent = rows[row + 1]?.[col].color === opponentColor || rows[row - 1]?.[col].color === opponentColor;
+    const directions = [
+        [-1, 0], // Arriba
+        [1, 0],  // Abajo
+        [0, -1], // Izquierda
+        [0, 1],  // Derecha
+        [-1, -1], // Diagonal superior izquierda
+        [-1, 1],  // Diagonal superior derecha
+        [1, -1],  // Diagonal inferior izquierda
+        [1, 1]   // Diagonal inferior derecha
+    ];
 
-    if (tileSelected.occupied) {
+    const tilesToFlip = [];
+
+    for (const [rowDir, colDir] of directions) {
+        let r = row + rowDir;
+        let c = col + colDir;
+
+        const directionTiles = [];
+
+        while (rows[r]?.[c]?.color === opponentColor) {
+            directionTiles.push([r, c]);
+
+            r += rowDir;
+            c += colDir;
+        }
+
+        if (directionTiles.length > 0 && rows[r]?.[c]?.color === color) {
+            tilesToFlip.push(...directionTiles);
+        }
+    }
+
+    return tilesToFlip;
+}
+
+function canISet(row, col, color) {
+    if (rows[row][col].occupied) {
         return false;
     }
 
-    for (let i = 0; i < 8; i++) {
-        // Comprueba si hay mismo color en horizontal
-        if (hasHorizontalOpponent && i !== col && rows[row][i].color === color) {
-            return true;
-        }
-
-        // Comprueba si hay mismo color en vertical
-        if (hasVerticalOpponent && i !== row && rows[i][col].color === color) {
-            return true;
-        }
-    }
-
-    return false;
+    return getTilesToFlip(row, col, color).length > 0;
 }
 
 function paintTiles(row, col, color) {
-    const columns = rows.map(r => r[col]);
+    const tiles = getTilesToFlip(row, col, color);
 
-
-    const endRight = rows[row].findIndex((tile, index) => index > col && tile.color === color);
-    const endLeft = rows[row].findLastIndex((tile, index) => index < col && tile.color === color);
-    const endUp = columns.findIndex((tile, index) => index > row && tile.color === color);
-    const endDown = columns.findLastIndex((tile, index) => index < row && tile.color === color);
-
-    console.log(endRight);
-    console.log(endLeft);
-    console.log(endUp);
-    console.log(endDown);
-
-    if (endRight != -1) {
-        for (let i = col; i <= endRight; i++) { flipTile(row, i, color) };
+    for (const [r, c] of tiles) {
+        flipTile(r, c, color);
     }
-    if (endLeft != -1) {
-        for (let i = col; i >= endLeft; i--) { flipTile(row, i, color) };
-    }
-    if (endUp != -1) {
-        for (let i = row; i <= endUp; i++) { flipTile(i, col, color) };
-    }
-    if (endDown != -1) {
-        for (let i = row; i >= endDown; i--) { flipTile(i, col, color) };
-    }
-
 }
 
 function flipTile(row, col, color) {
@@ -152,12 +155,12 @@ function flipTile(row, col, color) {
     }
 }
 
-function getValidMoves(){
+function getValidMoves() {
     const validMoves = [];
 
-    for(let row=0; row < rows.length; row++){
-        for(let col=0; col<rows[row].length; col++){
-            if(canISet(row, col, CPUColor)){
+    for (let row = 0; row < rows.length; row++) {
+        for (let col = 0; col < rows[row].length; col++) {
+            if (canISet(row, col, CPUColor)) {
                 validMoves.push([row, col]);
             }
         }
@@ -188,6 +191,16 @@ function set(event) {
 
 }
 
-
-
 init();
+
+document.getElementById("black").addEventListener("click", function(){
+    playerColor = "black";
+    CPUColor = "white";
+    gameMaster("player");
+});
+
+document.getElementById("white").addEventListener("click", function(){
+    playerColor = "white";
+    CPUColor = "black";
+    gameMaster("cpu");
+});

@@ -1,23 +1,70 @@
-#board{
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(8, 100px);
-    gap: 3px;
-    color: white;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-div{
+body {
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: blueviolet;
+    background: #1c1c1c;
+    font-family: Arial, sans-serif;
 }
 
-.black{
-    background-color: black;
+/* Tablero */
+#board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width: min(90vw, 600px);
+    aspect-ratio: 1 / 1;
+    background: #176b3a;
+    border: 8px solid #382719;
+    border-radius: 8px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
 }
 
-.white{
-    background-color: white;
-    color: black;
+/* Casillas */
+#board div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    font-size: 0;
+    position: relative;
+    transition: background 0.2s ease;
+}
+
+/* Casillas vacías */
+#board div.none {
+    background: #218c50;
+}
+
+#board div.none:hover {
+    background: #2da866;
+}
+
+/* Fichas negras */
+#board div.black::after {
+    content: "";
+    width: 75%;
+    height: 75%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #555, #111 65%);
+    box-shadow: 2px 4px 5px rgba(0, 0, 0, 0.5);
+    border: 2px solid #080808;
+}
+
+/* Fichas blancas */
+#board div.white::after {
+    content: "";
+    width: 75%;
+    height: 75%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #d6d6d6 70%);
+    box-shadow: 2px 4px 5px rgba(0, 0, 0, 0.4);
+    border: 2px solid #aaa;
 }
