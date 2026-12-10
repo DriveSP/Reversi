@@ -9,12 +9,19 @@ function Tile(position, color, occupied) {
  *  Tablero 8x8
  *  
  */
+
+const board = document.getElementById("board");
+
 var playerColor = "black";
 var CPUColor = "white";
+
 var currentTurn = (playerColor === "black") ? "player" : "cpu";
+var countBlack = 0;
+var countWhite = 0;
+
 var rows = [];
 var tilesToFlip = [];
-const board = document.getElementById("board");
+
 
 function init() {
 
@@ -59,9 +66,8 @@ function init() {
 function gameMaster(newTurn) {
     currentTurn = newTurn;
 
-    if(getValidMoves() === 0){
-        alert("Partida finalizada");
-        init();
+    if(hasFinished()){
+        (countBlack > countWhite) ? alert("Partida finalizada, ganan negras") : alert("Partida finalizada, ganan blancas");
     }
 
     if (currentTurn === "cpu") {
@@ -189,6 +195,32 @@ function set(event) {
         alert(tileSelected.color);
     }
 
+}
+
+function hasFinished(){
+    var countNone = 0;
+    countBlack = 0;
+    countWhite = 0;
+    
+    for(let i = 0; i < rows.length; i++){
+        for(let j = 0; j < rows[i].length; j++){
+            if(rows[i][j].color === "black"){
+                countBlack++;
+            }
+            else if(rows[i][j].color === "white"){
+                countWhite++;
+            }
+            else{
+                countNone++;
+            }
+        }
+    }
+
+    if(countNone === 0){
+        return true;
+    }
+
+    return false;
 }
 
 init();

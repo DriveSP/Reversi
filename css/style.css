@@ -7,13 +7,16 @@
 body {
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 25px;
+    padding: 20px;
     background: #1c1c1c;
     font-family: Arial, sans-serif;
 }
 
-/* Tablero */
+/* TABLERO */
 #board {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
@@ -24,9 +27,10 @@ body {
     border: 8px solid #382719;
     border-radius: 8px;
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
 }
 
-/* Casillas */
+/* CASILLAS */
 #board div {
     display: flex;
     justify-content: center;
@@ -38,7 +42,7 @@ body {
     transition: background 0.2s ease;
 }
 
-/* Casillas vacías */
+/* CASILLAS VACÍAS */
 #board div.none {
     background: #218c50;
 }
@@ -47,7 +51,7 @@ body {
     background: #2da866;
 }
 
-/* Fichas negras */
+/* FICHAS NEGRAS */
 #board div.black::after {
     content: "";
     width: 75%;
@@ -56,9 +60,10 @@ body {
     background: radial-gradient(circle at 35% 30%, #555, #111 65%);
     box-shadow: 2px 4px 5px rgba(0, 0, 0, 0.5);
     border: 2px solid #080808;
+    animation: appear 0.25s ease;
 }
 
-/* Fichas blancas */
+/* FICHAS BLANCAS */
 #board div.white::after {
     content: "";
     width: 75%;
@@ -67,4 +72,82 @@ body {
     background: radial-gradient(circle at 35% 30%, #fff, #d6d6d6 70%);
     box-shadow: 2px 4px 5px rgba(0, 0, 0, 0.4);
     border: 2px solid #aaa;
+    animation: appear 0.25s ease;
+}
+
+/* CONTENEDOR DE BOTONES */
+body > button {
+    width: 150px;
+    padding: 14px 20px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* BOTÓN BLACK */
+#black {
+    background: linear-gradient(145deg, #333, #111);
+    color: white;
+    border-color: #555;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+#black:hover {
+    background: linear-gradient(145deg, #444, #222);
+    border-color: #888;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* BOTÓN WHITE */
+#white {
+    background: linear-gradient(145deg, #fff, #ddd);
+    color: #222;
+    border-color: #aaa;
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+
+#white:hover {
+    background: linear-gradient(145deg, #fff, #eee);
+    border-color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+}
+
+/* EFECTO AL PULSAR */
+body > button:active {
+    transform: scale(0.94);
+}
+
+/* ANIMACIÓN DE APARICIÓN DE FICHAS */
+@keyframes appear {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    #board {
+        width: 95vw;
+        border-width: 4px;
+    }
+
+    body > button {
+        width: 130px;
+        padding: 12px;
+        font-size: 14px;
+    }
 }
